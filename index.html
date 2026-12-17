@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why the sky is blue but sunsets are red</title>
+  <meta name="description" content="Same sun, same air, completely different colors. Drag the sun through a real atmosphere simulation and see why the sky is blue at noon and red at sunset.">
+  <meta property="og:title" content="Why the sky is blue but sunsets are red">
+  <meta property="og:description" content="Drag the sun through a real atmosphere simulation and see why the sky is blue at noon and red at sunset.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#F4EFE4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the explanation</a>
+
+  <header class="masthead">
+    <div class="masthead-bar">
+      <span>Explainer No. 01</span>
+      <span class="masthead-mid">Light &amp; Air</span>
+      <span>About 15 minutes</span>
+    </div>
+    <h1 class="title">
+      <span class="t-line">Why the sky is <span class="t-blue">blue</span></span>
+      <span class="t-line t-line-2">but sunsets are <span class="t-red"><span>red</span></span></span>
+    </h1>
+    <p class="dek">Same sun, same air, totally different colors. The whole trick comes down to one fact about tiny molecules and short waves. Start by dragging the sun.</p>
+  </header>
+
+  <main id="main">
+    <figure class="hero wide" aria-labelledby="hero-cap">
+      <div class="hero-frame">
+        <canvas id="sky" aria-label="A simulated sky above hills printed in flat, see-through inks. Drag the sun up and down, or use the slider below, to change the time of day." role="img"></canvas>
+        <p class="hero-hint" aria-hidden="true">drag the sun ↕</p>
+      </div>
+      <div class="hero-controls">
+        <div class="slider-row">
+          <label for="sun-elev">Sun height above the horizon <output id="sun-elev-out" for="sun-elev">42°</output></label>
+          <input id="sun-elev" type="range" min="-6" max="70" step="0.1" value="42">
+        </div>
+        <div class="presets" role="group" aria-label="Jump to a time of day">
+          <button type="button" data-elev="62">Midday</button>
+          <button type="button" data-elev="25">Afternoon</button>
+          <button type="button" data-elev="7">Golden hour</button>
+          <button type="button" data-elev="1.2">Sunset</button>
+          <button type="button" data-elev="-4">Dusk</button>
+        </div>
+        <dl class="readouts">
+          <div><dt>Sunlight crosses</dt><dd id="hero-air">1.5× as much air</dd><dd class="sub">as with the sun straight overhead</dd></div>
+          <div><dt>The sun looks</dt><dd><span class="chip" id="hero-sun-chip"></span><span id="hero-sun-name">white</span></dd></div>
+          <div><dt>Sky straight up looks</dt><dd><span class="chip" id="hero-zenith-chip"></span><span id="hero-zenith-name">blue</span></dd></div>
+        </dl>
+        <p class="visually-hidden" id="hero-live" aria-live="polite"></p>
+      </div>
+      <figcaption id="hero-cap">Every pixel of sky is calculated from how air scatters red, green and blue sunlight, using a standard method from computer graphics. <strong>Simplified:</strong> each bit of light is scattered only once on its way to you, and the amount of haze is fixed. Like your eyes, the picture adjusts its brightness as the light fades.</figcaption>
+    </figure>
+
+    <p class="lede">Drag the sun down toward the hills and three things happen together. The sun turns orange, the sky around it goes gold, and the sky overhead fades to a darker blue.</p>
+    <p>Nothing about the air changed, only the angle. By the end of this page you'll know exactly why that's enough.</p>
+
+    <!-- 01 -->
+    <section class="chapter" aria-labelledby="h1-white">
+      <p class="num" aria-hidden="true">01</p>
+      <h2 id="h1-white">Sunlight is every color at once</h2>
+      <p>The light from the Sun looks white, but it's a mix of every color of the rainbow. Shine it through a prism and it fans out into a spectrum, from violet on one side to red on the other.</p>
+      <p>What makes one color different from another is its <strong>wavelength</strong>, the distance from one crest of the light wave to the next. Violet light has the shortest waves we can see, about 400 nanometers (billionths of a meter). Red has the longest, about 700. A human hair is roughly a hundred times wider.</p>
+      <figure class="spectrum-fig">
+        <div class="spectrum" id="spectrum" role="img" aria-label="The visible spectrum from violet at 400 nanometers through blue, green, yellow and orange to red at 700 nanometers."></div>
+        <div class="spectrum-ticks" aria-hidden="true"><span>400 nm<br><em>violet</em></span><span>450<br><em>blue</em></span><span>550<br><em>green</em></span><span>600<br><em>orange</em></span><span>700 nm<br><em>red</em></span></div>
+        <figcaption>Short waves on the left, long waves on the right. Hold on to that, because the whole story is about short versus long.</figcaption>
+      </figure>
+      <p>Mix all of these together in the right amounts and you get white. Take some blue <em>out</em> of white light and what's left looks yellow, then orange, then red. Keep that in mind too.</p>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" aria-labelledby="h2-bump">
+      <p class="num" aria-hidden="true">02</p>
+      <h2 id="h2-bump">Air bumps blue light around</h2>
+      <p>Air is mostly nitrogen and oxygen molecules, each a few tenths of a nanometer across, about a thousand times smaller than a wave of light. When a light wave washes over a molecule, it shakes the molecule's electrons back and forth. A shaking electron sends out light of its own, in new directions. That's called <strong>scattering</strong>: the light gets knocked off course.</p>
+      <p>Short waves shake those electrons back and forth faster, and a faster-shaking electron sends out far more light. For particles much smaller than the wavelength, the amount of scattering goes up with <span class="nowrap">1 / wavelength<sup>4</sup></span>. Halve the wavelength and you get <em>sixteen times</em> more scattering.</p>
+      <p>This is <strong>Rayleigh scattering</strong>, named after the physicist who worked it out in 1871.</p>
+      <p>Blue light at 450 nm against red at 700 nm works out to (700 ÷ 450)<sup>4</sup>, which is about <strong>5.9 times</strong> more scattering for blue. Try it below. Each dot is a bit of sunlight heading through a box of air.</p>
+
+      <figure class="toy wide" aria-labelledby="toy-cap">
+        <div class="toy-stage">
+          <canvas id="toy" aria-label="Colored dots of light leave a sun on the left and travel through a box of air. Some dots are knocked off course by particles in the box; the rest reach an eye on the right." role="img"></canvas>
+        </div>
+        <div class="toy-panel">
+          <div class="slider-row">
+            <label for="toy-air">Amount of air <output id="toy-air-out" for="toy-air">4×</output></label>
+            <input id="toy-air" type="range" min="0" max="100" step="1" value="38">
+            <div class="scale" aria-hidden="true"><span>noon</span><span>sunset</span></div>
+          </div>
+          <div class="slider-row">
+            <label for="toy-size">What's in the air <output id="toy-size-out" for="toy-size">air molecules</output></label>
+            <input id="toy-size" type="range" min="0" max="100" step="1" value="0">
+            <div class="scale" aria-hidden="true"><span>molecules</span><span>smoke</span><span>cloud drops</span></div>
+          </div>
+          <p class="toy-ratio">Blue scatters <strong id="toy-ratio">5.9×</strong> as much as red</p>
+          <div class="swatches">
+            <div class="swatch">
+              <span class="swatch-chip" id="toy-direct-chip"></span>
+              <p><strong>Looking at the sun</strong><br>light that got straight through: <span id="toy-direct-name">white</span></p>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" id="toy-sky-chip"></span>
+              <p><strong>Looking at the sky</strong><br>light that got knocked toward you: <span id="toy-sky-name">blue</span></p>
+            </div>
+          </div>
+          <button type="button" class="ghost" id="toy-pause" aria-pressed="false">Pause</button>
+          <p class="visually-hidden" id="toy-live" aria-live="polite"></p>
+        </div>
+        <figcaption id="toy-cap">The swatches show color only, not brightness. Simplified: each dot gets knocked at most once. For bigger particles, the scattering uses a rule of thumb (it depends on 1/wavelength<sup>n</sup>, with n falling from 4 to 0 as particles grow) instead of the full theory.</figcaption>
+      </figure>
+
+      <p>Now picture yourself standing on the ground. Look anywhere in the sky away from the Sun, and the only light reaching your eye is sunlight that some air molecule knocked toward you. Blue gets knocked around the most, so every direction you look glows blue.</p>
+      <p class="callout">That's the whole reason for the blue sky: <strong>it's sunlight that's been scattered, and blue scatters best.</strong></p>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" aria-labelledby="h3-violet">
+      <p class="num" aria-hidden="true">03</p>
+      <h2 id="h3-violet">So why isn't the sky violet?</h2>
+      <p>If shorter waves scatter more, violet should win. At 400 nm it scatters about 9.4 times more than red. So why don't we live under a purple sky? Step through it.</p>
+
+      <figure class="violet wide" aria-labelledby="violet-cap">
+        <div class="violet-steps" role="group" aria-label="Steps">
+          <button type="button" class="ghost" id="v-prev">← Back</button>
+          <p class="violet-count" id="v-count" aria-live="polite">Step 1 of 4</p>
+          <button type="button" class="solid" id="v-next">Next step →</button>
+        </div>
+        <div class="violet-chart" id="violet-chart"></div>
+        <p class="violet-cap" id="violet-cap"></p>
+      </figure>
+
+      <p>Three things gang up against violet. The Sun puts out a little less violet than blue to begin with, and your eyes are bad at detecting violet.</p>
+      <p>The third reason is that the sky isn't one color. It's a broad mix, with lots of blue, plenty of green, and some red. Your eyes blend that mix into the pale, slightly whitish blue we call sky blue, which looks nothing like the deep color of pure violet.</p>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" aria-labelledby="h4-sunset">
+      <p class="num" aria-hidden="true">04</p>
+      <h2 id="h4-sunset">Sunset: same air, longer road</h2>
+      <p>At midday the Sun is high, and its light takes a short path straight down through the atmosphere. At sunset the Sun is on the horizon, and its light has to skim sideways through the air for hundreds of kilometers before it reaches you. Near the horizon the path holds nearly <strong>40 times</strong> as much air as the straight-down route.</p>
+      <p>Every bit of that extra air knocks out more blue. So by the time the beam reaches you, almost all the blue is gone, a lot of the green is gone, and what's left is yellow, orange and red. Lower the sun and watch what survives.</p>
+
+      <figure class="path wide" aria-labelledby="path-cap">
+        <div class="path-grid">
+          <svg id="path-svg" viewBox="0 165 800 265" role="img" aria-labelledby="path-svg-title">
+            <title id="path-svg-title">A slice of Earth with its atmosphere drawn as a band. A ray of sunlight reaches an observer through the band; the lower the sun, the longer the ray's path through the air.</title>
+          </svg>
+          <div class="path-side">
+            <div class="slider-row">
+              <label for="path-elev">Sun height <output id="path-elev-out" for="path-elev">10°</output></label>
+              <input id="path-elev" type="range" min="0" max="90" step="0.5" value="10">
+            </div>
+            <p class="path-air">Air crossed: <strong id="path-air">5.6×</strong> the straight-down path</p>
+            <div class="bars" id="path-bars" aria-hidden="true"></div>
+            <p class="path-readout" id="path-readout" aria-live="polite"></p>
+            <div class="swatch">
+              <span class="swatch-chip" id="path-chip"></span>
+              <p><strong>The sun's color</strong><br><span id="path-chip-name">white</span>, <span id="path-bright">90%</span> as bright as overhead</p>
+            </div>
+          </div>
+        </div>
+        <figcaption id="path-cap">The bars show the share of each color that reaches you directly, in perfectly clean air. The atmosphere in the drawing is about 6 times thicker than real so you can see it. The numbers use the real shape (Kasten and Young's air-mass formula). Dust and haze, which are always there in real life, make the real sun dimmer and redder than this.</figcaption>
+      </figure>
+
+      <p>With the sun overhead, about 80% of the blue light at 450 nm reaches the ground in a straight line. With the sun on the horizon, it's about <strong>two in ten thousand</strong>. Red does much better: about a quarter of it still gets through. That's why a setting sun looks red-orange, and much dimmer than at noon.</p>
+      <p>That missing blue isn't destroyed. It's been scattered sideways along the few hundred kilometers the beam spends in low air. That blue brightens the sky for people living under that stretch of the path, for whom the Sun is still a few degrees higher.</p>
+      <p>Now scroll back up to the simulation and set it to <a href="#main" data-jump="1.2">sunset</a>. The orange glow around the sun is the light that survived the long road. Real sunsets often add clouds, which catch that orange light and glow with it.</p>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" aria-labelledby="h5-clouds">
+      <p class="num" aria-hidden="true">05</p>
+      <h2 id="h5-clouds">Bigger stuff scatters everything</h2>
+      <p>The 1/wavelength<sup>4</sup> rule only works for particles much smaller than a wave of light. Cloud droplets are around ten micrometers across, roughly twenty times longer than a light wave. They don't care much about wavelength, so they scatter all colors about equally.</p>
+      <p>Equal amounts of every color add up to white. That's why clouds are white, and why a cloud thick enough to block most of the light coming through it looks gray from below.</p>
+      <p>Smoke, haze and city pollution fall in between. They scatter all colors more than air does, but not perfectly equally, so a hazy day has a milky, washed-out sky instead of a deep blue one.</p>
+      <p><button type="button" class="solid" id="try-clouds">Try it: fill the air box with cloud drops</button></p>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" aria-labelledby="h6-faq">
+      <p class="num" aria-hidden="true">06</p>
+      <h2 id="h6-faq">Questions people ask next</h2>
+
+      <div class="predict" aria-labelledby="mars-q">
+        <p class="predict-kicker">Make a guess first</p>
+        <h3 id="mars-q">Mars has a thin, dusty atmosphere. What color are its sunsets?</h3>
+        <div class="predict-choices" role="group" aria-label="Your guess">
+          <button type="button" data-guess="red">Deep red</button>
+          <button type="button" data-guess="blue">Blue</button>
+          <button type="button" data-guess="green">Green</button>
+        </div>
+        <div class="predict-answer" id="mars-answer" hidden>
+          <div class="mars-sky" aria-hidden="true"></div>
+          <p id="mars-verdict"></p>
+          <p>On Mars the daytime sky is a dusty butterscotch, and sunsets are <strong>blue</strong>. NASA's Curiosity rover photographed one in Gale Crater in April 2015. The fine dust there is about the right size to scatter blue light forward, close to the direction of the Sun, so a blue glow hugs the setting Sun. It's the same scattering physics as on Earth, with a different kind of particle.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>Why is the sky paler near the horizon?</summary>
+        <p>When you look toward the horizon, you're looking through much more air than when you look up. Light along that line has been scattered many times, and after enough scattering all the colors mix back together toward white. Straight up, there's less air in the way, so the blue stays purer. The simulation at the top scatters light only once, so it shows this paling only partly.</p>
+      </details>
+      <details>
+        <summary>Why does the sky turn such a deep blue after sunset?</summary>
+        <p>Surprisingly, its deep blue color mostly comes from ozone, not from Rayleigh scattering. During twilight, sunlight reaches the sky overhead only after skimming a long way through the upper atmosphere, where ozone absorbs orange and red light. What's left is the deep blue of the "blue hour", as the physicist E. O. Hulburt showed in 1953.</p>
+        <p>The simulation at the top includes this ozone layer, so its dusk sky gets its blue the same way. Without ozone, the same simulation turns a murky gray-green after sunset.</p>
+      </details>
+      <details>
+        <summary>Is the Sun actually yellow?</summary>
+        <p>The Sun's light is essentially white. From the ground it looks slightly yellow because a little blue has been scattered out of the beam on the way down, the same effect as a sunset, just much weaker. Look at the "sun looks" readout in the simulation: with the sun high, it says white or very pale yellow.</p>
+      </details>
+      <details>
+        <summary>Why are sunsets so wild after a volcano erupts?</summary>
+        <p>Big eruptions throw fine droplets and dust high into the atmosphere, where they spread around the globe and scatter the low evening sunlight. After Krakatoa erupted in 1883, people in many countries saw blazing red sunsets for months. The Royal Society collected their eyewitness accounts in a long report on the eruption.</p>
+      </details>
+      <details>
+        <summary>Is the ocean blue just because it reflects the sky?</summary>
+        <p>Only partly. Water itself is very slightly blue, because water molecules absorb a little red light. You'd never notice that in a glass, but through many meters of water the red is gone and what's left is blue.</p>
+      </details>
+      <details>
+        <summary>What does the sky look like on the Moon?</summary>
+        <p>Black, even at noon. The Moon has almost no atmosphere, so there's nothing to scatter sunlight toward your eye. You see the Sun as a blinding white disc against a black sky.</p>
+      </details>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" aria-labelledby="h7-who">
+      <p class="num" aria-hidden="true">07</p>
+      <h2 id="h7-who">Who figured this out</h2>
+      <ol class="timeline">
+        <li><span class="yr">1869</span><p><strong>John Tyndall</strong> shines a beam through a lab tube of very fine haze and sees it glow blue from the side. He decides the blue sky must come from fine dust in the air.</p></li>
+        <li><span class="yr">1871</span><p><strong>Lord Rayleigh</strong> works out the math: tiny particles scatter light in proportion to 1/wavelength<sup>4</sup>.</p></li>
+        <li><span class="yr">1899</span><p>Rayleigh shows you don't need dust at all. The air molecules themselves scatter enough to make the sky blue.</p></li>
+        <li><span class="yr">1910</span><p><strong>Albert Einstein</strong> explains the scattering more precisely: it comes from tiny random ripples in the density of the air. It ties the color of the sky to the number of molecules in the air.</p></li>
+      </ol>
+    </section>
+
+    <section class="chapter sources" id="sources" aria-labelledby="h-sources">
+      <h2 id="h-sources">Sources</h2>
+      <p>Every number on this page is calculated live from the formulas below, comes from these papers, or is a standard reference value (like the width of a hair).</p>
+      <ol>
+        <li>J. W. Strutt (Lord Rayleigh), “On the light from the sky, its polarization and colour,” <cite>Philosophical Magazine</cite> 41, 107–120 (1871). <a href="https://doi.org/10.1080/14786447108640452">doi:10.1080/14786447108640452</a></li>
+        <li>Lord Rayleigh, “On the transmission of light through an atmosphere containing small particles in suspension, and on the origin of the blue of the sky,” <cite>Philosophical Magazine</cite> 47, 375–384 (1899). <a href="https://doi.org/10.1080/14786449908621276">doi:10.1080/14786449908621276</a></li>
+        <li>J. Tyndall, “On the blue colour of the sky, the polarization of skylight…,” <cite>Proceedings of the Royal Society of London</cite> 17, 223–233 (1869). <a href="https://doi.org/10.1098/rspl.1868.0033">doi:10.1098/rspl.1868.0033</a></li>
+        <li>A. Einstein, “Theorie der Opaleszenz von homogenen Flüssigkeiten und Flüssigkeitsgemischen in der Nähe des kritischen Zustandes,” <cite>Annalen der Physik</cite> 338, 1275–1298 (1910). <a href="https://doi.org/10.1002/andp.19103381612">doi:10.1002/andp.19103381612</a></li>
+        <li>G. S. Smith, “Human color vision and the unsaturated blue color of the daytime sky,” <cite>American Journal of Physics</cite> 73, 590–597 (2005). <a href="https://doi.org/10.1119/1.1858479">doi:10.1119/1.1858479</a></li>
+        <li>E. O. Hulburt, “Explanation of the brightness and color of the sky, particularly the twilight sky,” <cite>JOSA</cite> 43, 113 (1953). <a href="https://doi.org/10.1364/JOSA.43.000113">doi:10.1364/JOSA.43.000113</a></li>
+        <li>F. Kasten &amp; A. T. Young, “Revised optical air mass tables and approximation formula,” <cite>Applied Optics</cite> 28, 4735 (1989). <a href="https://doi.org/10.1364/AO.28.004735">doi:10.1364/AO.28.004735</a></li>
+        <li>A. Bucholtz, “Rayleigh-scattering calculations for the terrestrial atmosphere,” <cite>Applied Optics</cite> 34, 2765 (1995). <a href="https://doi.org/10.1364/AO.34.002765">doi:10.1364/AO.34.002765</a></li>
+        <li>J. E. Hansen &amp; L. D. Travis, “Light scattering in planetary atmospheres,” <cite>Space Science Reviews</cite> 16, 527–610 (1974). <a href="https://doi.org/10.1007/BF00168069">doi:10.1007/BF00168069</a></li>
+        <li>T. Nishita, T. Sirai, K. Tadamura &amp; E. Nakamae, “Display of the earth taking into account atmospheric scattering,” <cite>SIGGRAPH ’93</cite>, 175–182 (1993). <a href="https://doi.org/10.1145/166117.166140">doi:10.1145/166117.166140</a></li>
+        <li>C. Wyman, P.-P. Sloan &amp; P. Shirley, “Simple analytic approximations to the CIE XYZ color matching functions,” <cite>Journal of Computer Graphics Techniques</cite> 2(2) (2013). <a href="https://jcgt.org/published/0002/02/01/">jcgt.org</a></li>
+        <li>C. L. Braun &amp; S. N. Smirnov, “Why is water blue?,” <cite>Journal of Chemical Education</cite> 70, 612 (1993). <a href="https://doi.org/10.1021/ed070p612">doi:10.1021/ed070p612</a></li>
+        <li>S. Hillaire, “A scalable and production ready sky and atmosphere rendering technique,” <cite>Computer Graphics Forum</cite> 39(4), 13–22 (2020). <a href="https://doi.org/10.1111/cgf.14050">doi:10.1111/cgf.14050</a></li>
+        <li>NASA/JPL-Caltech/MSSS/Texas A&amp;M, “Sunset in Mars’ Gale Crater,” PIA19400 (2015). <a href="https://photojournal.jpl.nasa.gov/catalog/PIA19400">photojournal.jpl.nasa.gov</a></li>
+        <li>G. J. Symons (ed.), <cite>The Eruption of Krakatoa and Subsequent Phenomena</cite>, Report of the Krakatoa Committee of the Royal Society (1888).</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p><strong>Explainer No. 01</strong> · Printed in four riso inks: blue, fluorescent pink, yellow and orange.</p>
+    <p>Plain HTML, CSS and JavaScript. The sky is simulated live in your browser.</p>
+  </footer>
+
+  <script src="color.js"></script>
+  <script src="sky.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
